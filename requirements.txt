@@ -1,0 +1,40 @@
+# 核心：六正式节点 + 核心七域（audio/video/crop/image/util/logic/workflow）运行必需
+# av 锚定上游 >=17 与 19.x 快照复验；升 20+ 须重跑全探针（既有锚不动）
+av>=17.0.0,<20.0.0
+imagehash>=4.3.2
+# image_saver 顶层直引 imageio.v3；亦由 imageio-ffmpeg 间接拉起，显式声明为诚实账
+imageio>=2.37.2
+# AV-7 快照锚，不动
+imageio-ffmpeg==0.5.1
+# composition 热点 gold_segm_alg 冷编译必需
+numba>=0.61.2
+# image_nodes 经 face_predict 实拉；GPU 变体 onnxruntime-gpu 同源满足
+onnxruntime>=1.21.1
+# cv2；headless 变体亦满足导入
+opencv-python>=4.11.0.86
+# line_utils/mask_nodes 顶层直引
+scikit-image>=0.25.2
+scipy>=1.18.0
+# 人脸：insightface 及人脸链（face/model 可选域降级依赖）
+insightface>=0.7.3
+# 分割：ultralytics 及 SAM/YOLO 链（segment/model 可选域降级依赖）
+# 下限取本机实装 8.3.167：四模块（yolo/fastsam/sam/yoloe）导入面实测全通；
+# 8.4.24 曾为 portable 实测上调但 python_embeded 实装低于地板，收口回实测通过版本
+ultralytics>=8.3.167
+# 可选：缺失时有惰性/回退路径，整包仍可导入
+# 仅 line_utils 调试绘图，函数内导入
+matplotlib>=3.10.3
+# image_loader 内存探测有回退值
+psutil>=7.0.0
+# filter_utils KMeans，惰性化后仅 FilterCV2 调用时需要
+scikit-learn>=1.9.0
+# image_saver Hasher 有 blake2b 回退
+xxhash>=3.5.0
+# BiRefNet 层（BR-2 吸收后补账；惰性导入，缺失时仅 BiRefNet 六节点降级跳过，整包仍可导入）
+# timm：backbone DropPath/to_2tuple/trunc_normal_ 双路径兼容新旧版
+timm>=1.0.0
+# einops/kornia/huggingface_hub：birefnet/models/birefnet.py 运行时直引，上游未声明，本仓诚实补账
+# einops 下限取本机实装 0.7.0（rearrange 用法实测通过）；若需兼容更旧版须另行回归，不得静默回退
+einops>=0.7.0
+kornia>=0.7.0
+huggingface_hub>=0.25.0

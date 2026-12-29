@@ -1,0 +1,24 @@
+# Python / Numba caches
+__pycache__/
+*.py[cod]
+*.nbc
+
+# Visual Studio / VS Code local state
+.vs/
+.vscode/
+
+# Backup files
+*.bak
+
+# WorkBuddy project governance data (not part of node source)
+.workbuddy/
+
+# AV-S spike residue (generated intermediate media and probe outputs; never commit)
+.scratch/AV-S/_tmp/
+.scratch/AV-S/out_*.txt
+
+# Temporary debug work area — never enters git
+.scratch/
+
+# Collaboration process documents (tickets, audits, handoffs) — not part of node source
+.collab/
